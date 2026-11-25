@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useContext, useEffect, useState } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { getGameById } from "../../helpers/rawgClient.js";
 import { releaseDateText } from "../../helpers/gameText.js";
+import { AuthContext } from "../../context/AuthContext.jsx";
+import BacklogAction from "../../components/BacklogAction/BacklogAction.jsx";
 import "./GameDetails.css";
 
 function namesOrUnknown(items) {
@@ -13,6 +15,8 @@ function namesOrUnknown(items) {
 
 function GameDetails() {
   const { id } = useParams();
+  const location = useLocation();
+  const { user } = useContext(AuthContext);
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -90,6 +94,20 @@ function GameDetails() {
               <dt>Developers</dt>
               <dd>{namesOrUnknown(game.developers)}</dd>
             </dl>
+            {user ? (
+              <BacklogAction
+                key={`${user.userId}:${game.id}`}
+                userId={user.userId}
+                game={game}
+              />
+            ) : (
+              <p>
+                <Link to="/login" state={{ from: location }}>
+                  Log in
+                </Link>{" "}
+                to add this game to your backlog.
+              </p>
+            )}
             <h2>About</h2>
             <p>{game.description_raw || "No description available."}</p>
           </div>
