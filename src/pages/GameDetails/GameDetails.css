@@ -1,0 +1,19 @@
+.game-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+}
+
+.game-details__image {
+  flex: 1 1 18rem;
+  width: 100%;
+  max-width: 28rem;
+  align-self: flex-start;
+  border-radius: var(--radius);
+}
+
+.game-details__info {
+  flex: 2 1 20rem;
+  min-width: 0;
+}

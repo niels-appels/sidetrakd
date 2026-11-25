@@ -4,6 +4,7 @@ import FilterSelect from "../../components/FilterSelect/FilterSelect.jsx";
 import GameCard from "../../components/GameCard/GameCard.jsx";
 import { PLATFORM_OPTIONS } from "../../constants/platforms.js";
 import { getGames, getGenres } from "../../helpers/rawgClient.js";
+import { releaseDateText } from "../../helpers/gameText.js";
 import "./Search.css";
 
 const ALL_GENRES = { value: "", label: "All genres" };
@@ -133,10 +134,11 @@ function Search() {
           {games.map((game) => (
             <GameCard
               key={game.id}
+              id={game.id}
               title={game.name}
               image={game.background_image}
             >
-              <p>Released: {game.released || (game.tba ? "TBA" : "Unknown")}</p>
+              <p>Released: {releaseDateText(game)}</p>
             </GameCard>
           ))}
         </section>
