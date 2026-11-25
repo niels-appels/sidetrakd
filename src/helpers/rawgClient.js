@@ -35,3 +35,15 @@ export async function getGenres(signal) {
 
   return data;
 }
+
+export async function getGameById(id, signal) {
+  const { data } = await rawgClient.get(`/games/${encodeURIComponent(id)}`, {
+    signal,
+  });
+
+  if (!data || typeof data !== "object" || Array.isArray(data) || !data.name) {
+    throw new Error("Invalid game response");
+  }
+
+  return data;
+}

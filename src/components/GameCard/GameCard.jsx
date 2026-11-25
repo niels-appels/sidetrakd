@@ -1,6 +1,7 @@
+import { Link } from "react-router-dom";
 import "./GameCard.css";
 
-function GameCard({ title, image, children }) {
+function GameCard({ id, title, image, children }) {
   return (
     <article className="game-card">
       {image && (
@@ -10,7 +11,9 @@ function GameCard({ title, image, children }) {
           alt={`Cover of ${title}`}
         />
       )}
-      <h3>{title}</h3>
+      <h3>
+        <Link to={`/games/${id}`}>{title}</Link>
+      </h3>
       {children}
     </article>
   );

@@ -1,0 +1,102 @@
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { getGameById } from "../../helpers/rawgClient.js";
+import { releaseDateText } from "../../helpers/gameText.js";
+import "./GameDetails.css";
+
+function namesOrUnknown(items) {
+  if (!Array.isArray(items)) return "Unknown";
+
+  const names = items.filter((item) => item?.name).map((item) => item.name);
+  return names.length > 0 ? names.join(", ") : "Unknown";
+}
+
+function GameDetails() {
+  const { id } = useParams();
+  const [game, setGame] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [notFound, setNotFound] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchGame() {
+      setLoading(true);
+      setError(false);
+      setNotFound(false);
+      setGame(null);
+
+      try {
+        const data = await getGameById(id, controller.signal);
+        if (controller.signal.aborted) return;
+        setGame(data);
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        console.error("Could not load game.");
+        if (error?.response?.status === 404) {
+          setNotFound(true);
+        } else {
+          setError(true);
+        }
+      }
+
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
+    }
+
+    fetchGame();
+
+    return () => controller.abort();
+  }, [id]);
+
+  const platforms = Array.isArray(game?.platforms)
+    ? game.platforms.map((item) => item?.platform)
+    : [];
+
+  return (
+    <main>
+      <Link to="/search">Back to search</Link>
+
+      {loading && <p role="status">Loading game...</p>}
+      {error && <p role="alert">Could not load game. Please try again.</p>}
+      {notFound && <p role="alert">Game not found.</p>}
+
+      {game && (
+        <article className="game-details">
+          {game.background_image && (
+            <img
+              className="game-details__image"
+              src={game.background_image}
+              alt={`Cover of ${game.name}`}
+            />
+          )}
+          <div className="game-details__info">
+            <h1>{game.name}</h1>
+            <dl>
+              <dt>Released</dt>
+              <dd>{releaseDateText(game)}</dd>
+              <dt>Rating</dt>
+              <dd>
+                {game.ratings_count > 0 && typeof game.rating === "number"
+                  ? `${game.rating} / 5`
+                  : "Not rated yet"}
+              </dd>
+              <dt>Genres</dt>
+              <dd>{namesOrUnknown(game.genres)}</dd>
+              <dt>Platforms</dt>
+              <dd>{namesOrUnknown(platforms)}</dd>
+              <dt>Developers</dt>
+              <dd>{namesOrUnknown(game.developers)}</dd>
+            </dl>
+            <h2>About</h2>
+            <p>{game.description_raw || "No description available."}</p>
+          </div>
+        </article>
+      )}
+    </main>
+  );
+}
+
+export default GameDetails;
