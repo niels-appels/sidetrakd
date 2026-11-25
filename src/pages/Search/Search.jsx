@@ -1,14 +1,55 @@
 import { useEffect, useState } from "react";
 import SearchBar from "../../components/SearchBar/SearchBar.jsx";
+import FilterSelect from "../../components/FilterSelect/FilterSelect.jsx";
 import GameCard from "../../components/GameCard/GameCard.jsx";
-import { getGames } from "../../helpers/rawgClient.js";
+import { PLATFORM_OPTIONS } from "../../constants/platforms.js";
+import { getGames, getGenres } from "../../helpers/rawgClient.js";
+import "./Search.css";
+
+const ALL_GENRES = { value: "", label: "All genres" };
 
 function Search() {
   const [title, setTitle] = useState("");
-  const [query, setQuery] = useState({ search: "" });
+  const [query, setQuery] = useState({
+    search: "",
+    genres: "",
+    platforms: "",
+  });
+  const [genreOptions, setGenreOptions] = useState([ALL_GENRES]);
+  const [genresLoading, setGenresLoading] = useState(true);
+  const [genresError, setGenresError] = useState(false);
   const [games, setGames] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchGenres() {
+      try {
+        const data = await getGenres(controller.signal);
+        if (controller.signal.aborted) return;
+
+        const options = data.results.map((genre) => ({
+          value: genre.slug,
+          label: genre.name,
+        }));
+        setGenreOptions([ALL_GENRES, ...options]);
+      } catch {
+        if (controller.signal.aborted) return;
+        console.error("Could not load genres.");
+        setGenresError(true);
+      }
+
+      if (!controller.signal.aborted) {
+        setGenresLoading(false);
+      }
+    }
+
+    fetchGenres();
+
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -39,7 +80,15 @@ function Search() {
   }, [query]);
 
   function handleSearch() {
-    setQuery({ search: title.trim() });
+    setQuery((previous) => ({ ...previous, search: title.trim() }));
+  }
+
+  function handleGenreChange(event) {
+    setQuery((previous) => ({ ...previous, genres: event.target.value }));
+  }
+
+  function handlePlatformChange(event) {
+    setQuery((previous) => ({ ...previous, platforms: event.target.value }));
   }
 
   return (
@@ -51,15 +100,36 @@ function Search() {
         onSearch={handleSearch}
       />
 
+      <FilterSelect
+        label={genresLoading ? "Genre (loading...)" : "Genre"}
+        id="genre"
+        options={genreOptions}
+        value={query.genres}
+        onChange={handleGenreChange}
+        disabled={genresLoading}
+      />
+      <FilterSelect
+        label="Platform"
+        id="platform"
+        options={PLATFORM_OPTIONS}
+        value={query.platforms}
+        onChange={handlePlatformChange}
+      />
+
+      {genresError && (
+        <p role="alert">
+          Could not load genres, so only All genres is available.
+        </p>
+      )}
       {loading && <p role="status">Loading games...</p>}
       {error && <p role="alert">Could not load games. Please try again.</p>}
       {!loading && !error && games.length === 0 && (
-        <p role="status">No games found. Try another search.</p>
+        <p role="status">No games found. Try another search or filter.</p>
       )}
 
       {!loading && !error && games.length > 0 && (
-        <section>
-          <h2>Results</h2>
+        <section className="search__results">
+          <h2 className="search__results-title">Results</h2>
           {games.map((game) => (
             <GameCard
               key={game.id}
