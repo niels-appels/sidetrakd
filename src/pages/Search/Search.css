@@ -1,0 +1,9 @@
+.search__results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.search__results-title {
+  flex-basis: 100%;
+}
