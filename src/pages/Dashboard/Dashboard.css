@@ -1,0 +1,9 @@
+.dashboard__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.dashboard__list-title {
+  flex-basis: 100%;
+}
