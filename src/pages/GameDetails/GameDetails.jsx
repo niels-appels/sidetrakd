@@ -4,6 +4,7 @@ import { getGameById } from "../../helpers/rawgClient.js";
 import { releaseDateText } from "../../helpers/gameText.js";
 import { AuthContext } from "../../context/AuthContext.jsx";
 import BacklogAction from "../../components/BacklogAction/BacklogAction.jsx";
+import { SAMPLE_DATA_MESSAGE } from "../../constants/messages.js";
 import "./GameDetails.css";
 
 function namesOrUnknown(items) {
@@ -21,6 +22,7 @@ function GameDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [notFound, setNotFound] = useState(false);
+  const [sampleData, setSampleData] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -30,11 +32,13 @@ function GameDetails() {
       setError(false);
       setNotFound(false);
       setGame(null);
+      setSampleData(false);
 
       try {
-        const data = await getGameById(id, controller.signal);
+        const { data, fromMock } = await getGameById(id, controller.signal);
         if (controller.signal.aborted) return;
         setGame(data);
+        setSampleData(fromMock);
       } catch (error) {
         if (controller.signal.aborted) return;
         console.error("Could not load game.");
@@ -65,6 +69,7 @@ function GameDetails() {
 
       {loading && <p role="status">Loading game...</p>}
       {error && <p role="alert">Could not load game. Please try again.</p>}
+      {sampleData && !loading && <p role="status">{SAMPLE_DATA_MESSAGE}</p>}
       {notFound && <p role="alert">Game not found.</p>}
 
       {game && (

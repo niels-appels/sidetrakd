@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import SearchBar from "../../components/SearchBar/SearchBar.jsx";
 import FilterSelect from "../../components/FilterSelect/FilterSelect.jsx";
 import GameCard from "../../components/GameCard/GameCard.jsx";
+import { SAMPLE_DATA_MESSAGE } from "../../constants/messages.js";
 import { PLATFORM_OPTIONS } from "../../constants/platforms.js";
 import { getGames, getGenres } from "../../helpers/rawgClient.js";
 import { releaseDateText } from "../../helpers/gameText.js";
@@ -22,13 +23,14 @@ function Search() {
   const [games, setGames] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [sampleData, setSampleData] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
 
     async function fetchGenres() {
       try {
-        const data = await getGenres(controller.signal);
+        const { data } = await getGenres(controller.signal);
         if (controller.signal.aborted) return;
 
         const options = data.results.map((genre) => ({
@@ -59,11 +61,13 @@ function Search() {
       setLoading(true);
       setError(false);
       setGames([]);
+      setSampleData(false);
 
       try {
-        const data = await getGames(query, controller.signal);
+        const { data, fromMock } = await getGames(query, controller.signal);
         if (controller.signal.aborted) return;
         setGames(data.results);
+        setSampleData(fromMock);
       } catch {
         if (controller.signal.aborted) return;
         console.error("Could not load games.");
@@ -124,6 +128,7 @@ function Search() {
       )}
       {loading && <p role="status">Loading games...</p>}
       {error && <p role="alert">Could not load games. Please try again.</p>}
+      {sampleData && !loading && <p role="status">{SAMPLE_DATA_MESSAGE}</p>}
       {!loading && !error && games.length === 0 && (
         <p role="status">No games found. Try another search or filter.</p>
       )}
