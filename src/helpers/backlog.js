@@ -52,3 +52,21 @@ export async function addToBacklog(userId, game) {
 
   return data;
 }
+
+export async function updateBacklogStatus(itemId, status) {
+  const { data } = await noviClient.patch(
+    `/backlogItems/${itemId}`,
+    { status },
+    authConfig(),
+  );
+
+  if (!data || data.id !== itemId || data.status !== status) {
+    throw new Error("Invalid status update response.");
+  }
+
+  return data;
+}
+
+export async function removeFromBacklog(itemId) {
+  await noviClient.delete(`/backlogItems/${itemId}`, authConfig());
+}
