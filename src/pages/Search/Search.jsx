@@ -20,6 +20,7 @@ function Search() {
   const [genreOptions, setGenreOptions] = useState([ALL_GENRES]);
   const [genresLoading, setGenresLoading] = useState(true);
   const [genresError, setGenresError] = useState(false);
+  const [genresSampleData, setGenresSampleData] = useState(false);
   const [games, setGames] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -30,14 +31,16 @@ function Search() {
 
     async function fetchGenres() {
       try {
-        const { data } = await getGenres(controller.signal);
+        const { data, fromMock } = await getGenres(controller.signal);
         if (controller.signal.aborted) return;
 
         const options = data.results.map((genre) => ({
           value: genre.slug,
           label: genre.name,
         }));
+
         setGenreOptions([ALL_GENRES, ...options]);
+        setGenresSampleData(fromMock);
       } catch {
         if (controller.signal.aborted) return;
         console.error("Could not load genres.");
@@ -97,33 +100,40 @@ function Search() {
   }
 
   return (
-    <main>
+    <>
       <h1>Search</h1>
       <SearchBar
         value={title}
         onChange={(event) => setTitle(event.target.value)}
         onSearch={handleSearch}
       />
-
-      <FilterSelect
-        label={genresLoading ? "Genre (loading...)" : "Genre"}
-        id="genre"
-        options={genreOptions}
-        value={query.genres}
-        onChange={handleGenreChange}
-        disabled={genresLoading}
-      />
-      <FilterSelect
-        label="Platform"
-        id="platform"
-        options={PLATFORM_OPTIONS}
-        value={query.platforms}
-        onChange={handlePlatformChange}
-      />
+      <div className="search__filters">
+        <FilterSelect
+          label={genresLoading ? "Genre (loading...)" : "Genre"}
+          id="genre"
+          options={genreOptions}
+          value={query.genres}
+          onChange={handleGenreChange}
+          disabled={genresLoading}
+        />
+        <FilterSelect
+          label="Platform"
+          id="platform"
+          options={PLATFORM_OPTIONS}
+          value={query.platforms}
+          onChange={handlePlatformChange}
+        />
+      </div>
 
       {genresError && (
         <p role="alert">
           Could not load genres, so only All genres is available.
+        </p>
+      )}
+      {genresSampleData && (
+        <p role="status">
+          Live RAWG genres are unavailable. Sample genre options are being
+          shown.
         </p>
       )}
       {loading && <p role="status">Loading games...</p>}
@@ -148,7 +158,7 @@ function Search() {
           ))}
         </section>
       )}
-    </main>
+    </>
   );
 }
 

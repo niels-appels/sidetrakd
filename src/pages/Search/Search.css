@@ -1,3 +1,23 @@
+.search__form,
+.search__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.search__form input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.search__filters > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
 .search__results {
   display: flex;
   flex-wrap: wrap;

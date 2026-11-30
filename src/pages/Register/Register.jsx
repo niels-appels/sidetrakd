@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { registerUser } from "../../helpers/auth";
+import "../../styles/auth-form.css";
 
 function Register() {
   const [email, setEmail] = useState("");
@@ -30,9 +31,9 @@ function Register() {
   }
 
   return (
-    <main>
+    <>
       <h1>Register</h1>
-      <form onSubmit={handleSubmit}>
+      <form className="auth-form" onSubmit={handleSubmit}>
         <label>
           Email:
           <input
@@ -44,7 +45,6 @@ function Register() {
             name="email"
           />
         </label>
-        <br />
         <label>
           Password:
           <input
@@ -57,13 +57,12 @@ function Register() {
             name="password"
           />
         </label>
-        <br />
         <button type="submit" disabled={loading}>
           {loading ? "Creating account..." : "Create Account"}
         </button>
         {error && <p role="alert">{error}</p>}
       </form>
-    </main>
+    </>
   );
 }
 
