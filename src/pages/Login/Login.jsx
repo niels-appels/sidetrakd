@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 import { loginUser } from "../../helpers/auth";
+import "../../styles/auth-form.css";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -34,9 +35,9 @@ function Login() {
   }
 
   return (
-    <main>
+    <>
       <h1>Login</h1>
-      <form onSubmit={handleSubmit}>
+      <form className="auth-form" onSubmit={handleSubmit}>
         <label>
           Email:
           <input
@@ -48,7 +49,6 @@ function Login() {
             name="email"
           />
         </label>
-        <br />
         <label>
           Password:
           <input
@@ -60,13 +60,12 @@ function Login() {
             name="password"
           />
         </label>
-        <br />
         <button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Log in"}
         </button>
         {error && <p role="alert">{error}</p>}
       </form>
-    </main>
+    </>
   );
 }
 

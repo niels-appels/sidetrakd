@@ -64,7 +64,7 @@ function GameDetails() {
     : [];
 
   return (
-    <main>
+    <>
       <Link to="/search">Back to search</Link>
 
       {loading && <p role="status">Loading game...</p>}
@@ -114,11 +114,13 @@ function GameDetails() {
               </p>
             )}
             <h2>About</h2>
-            <p>{game.description_raw || "No description available."}</p>
+            <p className="game-details__description">
+              {game.description_raw || "No description available."}
+            </p>
           </div>
         </article>
       )}
-    </main>
+    </>
   );
 }
 

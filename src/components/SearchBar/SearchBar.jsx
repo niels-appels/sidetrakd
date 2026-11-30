@@ -5,7 +5,7 @@ function SearchBar({ value, onChange, onSearch }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="search__form" onSubmit={handleSubmit}>
       <input
         type="search"
         aria-label="Search games"

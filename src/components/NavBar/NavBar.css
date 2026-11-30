@@ -1,0 +1,22 @@
+.nav-bar {
+  padding: var(--space-md) 0;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav-bar__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  list-style: none;
+}
+
+.nav-bar__user {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

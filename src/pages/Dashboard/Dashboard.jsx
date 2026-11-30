@@ -100,7 +100,7 @@ function Dashboard() {
   }
 
   return (
-    <main>
+    <>
       <h1>My games backlog</h1>
       <p>Logged in as {user.email}</p>
 
@@ -164,7 +164,7 @@ function Dashboard() {
           })}
         </section>
       )}
-    </main>
+    </>
   );
 }
 
