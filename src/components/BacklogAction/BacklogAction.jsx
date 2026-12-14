@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { addToBacklog, getBacklog } from "../../helpers/backlog.js";
+import Button from "../Button/Button.jsx";
 
 function BacklogAction({ userId, game }) {
   const [items, setItems] = useState(null);
@@ -55,8 +56,7 @@ function BacklogAction({ userId, game }) {
 
   return (
     <div>
-      <button
-        type="button"
+      <Button
         onClick={handleAdd}
         disabled={
           checking || !items || adding || Boolean(existingItem) || addError
@@ -69,7 +69,7 @@ function BacklogAction({ userId, game }) {
             : existingItem
               ? `In your backlog (${existingItem.status})`
               : "Add to backlog"}
-      </button>
+      </Button>
 
       {checkError && (
         <p role="alert">

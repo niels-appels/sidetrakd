@@ -7,6 +7,7 @@ import {
   removeFromBacklog,
   updateBacklogStatus,
 } from "../../helpers/backlog.js";
+import Button from "../../components/Button/Button.jsx";
 import "./Dashboard.css";
 
 function Dashboard() {
@@ -149,13 +150,12 @@ function Dashboard() {
                   ))}
                 </select>
 
-                <button
-                  type="button"
+                <Button
                   onClick={() => handleRemove(item.id)}
                   disabled={pending || Boolean(actionError)}
                 >
                   Remove
-                </button>
+                </Button>
 
                 {pending && <p role="status">Saving change...</p>}
                 {actionError && <p role="alert">{actionError}</p>}

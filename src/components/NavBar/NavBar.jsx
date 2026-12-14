@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
+import Button from "../Button/Button.jsx";
 import "./NavBar.css";
 
 function NavBar() {
@@ -28,9 +29,7 @@ function NavBar() {
             </li>
             <li className="nav-bar__user">{user.email}</li>
             <li>
-              <button type="button" onClick={handleLogout}>
-                Log out
-              </button>
+              <Button onClick={handleLogout}>Log out</Button>
             </li>
           </>
         ) : (
