@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 import { loginUser } from "../../helpers/auth";
 import Button from "../../components/Button/Button.jsx";
+import InputField from "../../components/InputField/InputField.jsx";
 import "../../styles/auth-form.css";
 
 function Login() {
@@ -39,28 +40,24 @@ function Login() {
     <>
       <h1>Login</h1>
       <form className="auth-form" onSubmit={handleSubmit}>
-        <label>
-          Email:
-          <input
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-            autoComplete="email"
-            name="email"
-          />
-        </label>
-        <label>
-          Password:
-          <input
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-            autoComplete="current-password"
-            name="password"
-          />
-        </label>
+        <InputField
+          label="Email:"
+          name="email"
+          type="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          required
+          autoComplete="email"
+        />
+        <InputField
+          label="Password:"
+          name="password"
+          type="password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          required
+          autoComplete="current-password"
+        />
         <Button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Log in"}
         </Button>
