@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 import { loginUser } from "../../helpers/auth";
+import Button from "../../components/Button/Button.jsx";
 import "../../styles/auth-form.css";
 
 function Login() {
@@ -60,9 +61,9 @@ function Login() {
             name="password"
           />
         </label>
-        <button type="submit" disabled={loading}>
+        <Button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Log in"}
-        </button>
+        </Button>
         {error && <p role="alert">{error}</p>}
       </form>
     </>
