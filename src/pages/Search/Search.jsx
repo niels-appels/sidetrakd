@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import SearchBar from "../../components/SearchBar/SearchBar.jsx";
 import FilterSelect from "../../components/FilterSelect/FilterSelect.jsx";
 import GameCard from "../../components/GameCard/GameCard.jsx";
+import StatusMessage from "../../components/StatusMessage/StatusMessage.jsx";
 import { SAMPLE_DATA_MESSAGE } from "../../constants/messages.js";
 import { PLATFORM_OPTIONS } from "../../constants/platforms.js";
 import { getGames, getGenres } from "../../helpers/rawgClient.js";
@@ -126,21 +127,29 @@ function Search() {
       </div>
 
       {genresError && (
-        <p role="alert">
+        <StatusMessage type="error">
           Could not load genres, so only All genres is available.
-        </p>
+        </StatusMessage>
       )}
       {genresSampleData && (
-        <p role="status">
+        <StatusMessage>
           Live RAWG genres are unavailable. Sample genre options are being
           shown.
-        </p>
+        </StatusMessage>
       )}
-      {loading && <p role="status">Loading games...</p>}
-      {error && <p role="alert">Could not load games. Please try again.</p>}
-      {sampleData && !loading && <p role="status">{SAMPLE_DATA_MESSAGE}</p>}
+      {loading && <StatusMessage>Loading games...</StatusMessage>}
+      {error && (
+        <StatusMessage type="error">
+          Could not load games. Please try again.
+        </StatusMessage>
+      )}
+      {sampleData && !loading && (
+        <StatusMessage>{SAMPLE_DATA_MESSAGE}</StatusMessage>
+      )}
       {!loading && !error && games.length === 0 && (
-        <p role="status">No games found. Try another search or filter.</p>
+        <StatusMessage>
+          No games found. Try another search or filter.
+        </StatusMessage>
       )}
 
       {!loading && !error && games.length > 0 && (
