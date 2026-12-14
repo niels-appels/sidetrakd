@@ -4,6 +4,7 @@ import { AuthContext } from "../../context/AuthContext";
 import { loginUser } from "../../helpers/auth";
 import Button from "../../components/Button/Button.jsx";
 import InputField from "../../components/InputField/InputField.jsx";
+import StatusMessage from "../../components/StatusMessage/StatusMessage.jsx";
 import "../../styles/auth-form.css";
 
 function Login() {
@@ -61,7 +62,7 @@ function Login() {
         <Button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Log in"}
         </Button>
-        {error && <p role="alert">{error}</p>}
+        {error && <StatusMessage type="error">{error}</StatusMessage>}
       </form>
     </>
   );
