@@ -4,6 +4,7 @@ import { getGameById } from "../../helpers/rawgClient.js";
 import { releaseDateText } from "../../helpers/gameText.js";
 import { AuthContext } from "../../context/AuthContext.jsx";
 import BacklogAction from "../../components/BacklogAction/BacklogAction.jsx";
+import GameImage from "../../components/GameImage/GameImage.jsx";
 import StatusMessage from "../../components/StatusMessage/StatusMessage.jsx";
 import { SAMPLE_DATA_MESSAGE } from "../../constants/messages.js";
 import "./GameDetails.css";
@@ -81,13 +82,11 @@ function GameDetails() {
 
       {game && (
         <article className="game-details">
-          {game.background_image && (
-            <img
-              className="game-details__image"
-              src={game.background_image}
-              alt={`Cover of ${game.name}`}
-            />
-          )}
+          <GameImage
+            className="game-details__image"
+            src={game.background_image}
+            title={game.name}
+          />
           <div className="game-details__info">
             <h1>{game.name}</h1>
             <dl>
