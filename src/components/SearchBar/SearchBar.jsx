@@ -1,3 +1,5 @@
+import Button from "../Button/Button.jsx";
+
 function SearchBar({ value, onChange, onSearch }) {
   function handleSubmit(event) {
     event.preventDefault();
@@ -13,7 +15,7 @@ function SearchBar({ value, onChange, onSearch }) {
         value={value}
         onChange={onChange}
       />
-      <button type="submit">Search</button>
+      <Button type="submit">Search</Button>
     </form>
   );
 }

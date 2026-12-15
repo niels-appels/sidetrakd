@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { registerUser } from "../../helpers/auth";
+import Button from "../../components/Button/Button.jsx";
+import InputField from "../../components/InputField/InputField.jsx";
+import StatusMessage from "../../components/StatusMessage/StatusMessage.jsx";
 import "../../styles/auth-form.css";
 
 function Register() {
@@ -34,33 +37,29 @@ function Register() {
     <>
       <h1>Register</h1>
       <form className="auth-form" onSubmit={handleSubmit}>
-        <label>
-          Email:
-          <input
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-            autoComplete="email"
-            name="email"
-          />
-        </label>
-        <label>
-          Password:
-          <input
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-            autoComplete="new-password"
-            minLength={8}
-            name="password"
-          />
-        </label>
-        <button type="submit" disabled={loading}>
+        <InputField
+          label="Email:"
+          name="email"
+          type="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          required
+          autoComplete="email"
+        />
+        <InputField
+          label="Password:"
+          name="password"
+          type="password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          required
+          autoComplete="new-password"
+          minLength={8}
+        />
+        <Button type="submit" disabled={loading}>
           {loading ? "Creating account..." : "Create Account"}
-        </button>
-        {error && <p role="alert">{error}</p>}
+        </Button>
+        {error && <StatusMessage type="error">{error}</StatusMessage>}
       </form>
     </>
   );
