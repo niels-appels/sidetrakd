@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import StatusMessage from "../StatusMessage/StatusMessage.jsx";
 import { addToBacklog, getBacklog } from "../../helpers/backlog.js";
 import Button from "../Button/Button.jsx";
 
@@ -72,14 +73,14 @@ function BacklogAction({ userId, game }) {
       </Button>
 
       {checkError && (
-        <p role="alert">
+        <StatusMessage type="error">
           Could not check your backlog. Refresh page to try again.
-        </p>
+        </StatusMessage>
       )}
       {addError && (
-        <p role="alert">
+        <StatusMessage type="error">
           Could not confirm addition. Refresh page to check before trying again.
-        </p>
+        </StatusMessage>
       )}
     </div>
   );

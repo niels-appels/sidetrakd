@@ -4,6 +4,7 @@ import { getGameById } from "../../helpers/rawgClient.js";
 import { releaseDateText } from "../../helpers/gameText.js";
 import { AuthContext } from "../../context/AuthContext.jsx";
 import BacklogAction from "../../components/BacklogAction/BacklogAction.jsx";
+import StatusMessage from "../../components/StatusMessage/StatusMessage.jsx";
 import { SAMPLE_DATA_MESSAGE } from "../../constants/messages.js";
 import "./GameDetails.css";
 
@@ -67,10 +68,16 @@ function GameDetails() {
     <>
       <Link to="/search">Back to search</Link>
 
-      {loading && <p role="status">Loading game...</p>}
-      {error && <p role="alert">Could not load game. Please try again.</p>}
-      {sampleData && !loading && <p role="status">{SAMPLE_DATA_MESSAGE}</p>}
-      {notFound && <p role="alert">Game not found.</p>}
+      {loading && <StatusMessage>Loading game...</StatusMessage>}
+      {error && (
+        <StatusMessage type="error">
+          Could not load game. Please try again.
+        </StatusMessage>
+      )}
+      {sampleData && !loading && (
+        <StatusMessage>{SAMPLE_DATA_MESSAGE}</StatusMessage>
+      )}
+      {notFound && <StatusMessage type="error">Game not found.</StatusMessage>}
 
       {game && (
         <article className="game-details">
