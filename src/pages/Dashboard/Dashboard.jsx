@@ -1,5 +1,6 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import GameCard from "../../components/GameCard/GameCard.jsx";
+import StatusMessage from "../../components/StatusMessage/StatusMessage.jsx";
 import { STATUSES } from "../../constants/statuses.js";
 import { AuthContext } from "../../context/AuthContext.jsx";
 import {
@@ -105,11 +106,11 @@ function Dashboard() {
       <h1>My games backlog</h1>
       <p>Logged in as {user.email}</p>
 
-      {loading && <p role="status">Loading your backlog...</p>}
+      {loading && <StatusMessage>Loading your backlog...</StatusMessage>}
       {loadError && (
-        <p role="alert">
+        <StatusMessage type="error">
           Could not load your backlog. Refresh page to try again.
-        </p>
+        </StatusMessage>
       )}
       {!loading && !loadError && items.length === 0 && (
         <p>Your backlog is empty.</p>
@@ -157,8 +158,10 @@ function Dashboard() {
                   Remove
                 </Button>
 
-                {pending && <p role="status">Saving change...</p>}
-                {actionError && <p role="alert">{actionError}</p>}
+                {pending && <StatusMessage>Saving change...</StatusMessage>}
+                {actionError && (
+                  <StatusMessage type="error">{actionError}</StatusMessage>
+                )}
               </GameCard>
             );
           })}
