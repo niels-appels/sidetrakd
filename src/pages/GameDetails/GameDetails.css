@@ -34,3 +34,27 @@
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+
+.game-details__extra {
+  margin-top: var(--space-lg);
+}
+
+.game-details__series {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.game-details__screenshots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.game-details__screenshot {
+  width: 100%;
+  max-width: 24rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+}

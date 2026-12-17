@@ -99,3 +99,29 @@ export function getGameById(id, signal) {
     },
   );
 }
+
+export async function getGameSeries(id, signal) {
+  const { data } = await rawgClient.get(
+    `/games/${encodeURIComponent(id)}/game-series`,
+    { signal },
+  );
+
+  if (!Array.isArray(data?.results)) {
+    throw new Error("Invalid game series response");
+  }
+
+  return data.results;
+}
+
+export async function getGameScreenshots(id, signal) {
+  const { data } = await rawgClient.get(
+    `/games/${encodeURIComponent(id)}/screenshots`,
+    { signal },
+  );
+
+  if (!Array.isArray(data?.results)) {
+    throw new Error("Invalid screenshots response");
+  }
+
+  return data.results;
+}
