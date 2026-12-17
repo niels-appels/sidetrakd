@@ -6,6 +6,7 @@ import { AuthContext } from "../../context/AuthContext.jsx";
 import BacklogAction from "../../components/BacklogAction/BacklogAction.jsx";
 import GameImage from "../../components/GameImage/GameImage.jsx";
 import StatusMessage from "../../components/StatusMessage/StatusMessage.jsx";
+import GameSeries from "../../components/GameSeries/GameSeries.jsx";
 import { SAMPLE_DATA_MESSAGE } from "../../constants/messages.js";
 import "./GameDetails.css";
 
@@ -81,50 +82,53 @@ function GameDetails() {
       {notFound && <StatusMessage type="error">Game not found.</StatusMessage>}
 
       {game && (
-        <article className="game-details">
-          <GameImage
-            className="game-details__image"
-            src={game.background_image}
-            title={game.name}
-          />
-          <div className="game-details__info">
-            <h1>{game.name}</h1>
-            <dl>
-              <dt>Released</dt>
-              <dd>{releaseDateText(game)}</dd>
-              <dt>Rating</dt>
-              <dd>
-                {game.ratings_count > 0 && typeof game.rating === "number"
-                  ? `${game.rating} / 5`
-                  : "Not rated yet"}
-              </dd>
-              <dt>Genres</dt>
-              <dd>{namesOrUnknown(game.genres)}</dd>
-              <dt>Platforms</dt>
-              <dd>{namesOrUnknown(platforms)}</dd>
-              <dt>Developers</dt>
-              <dd>{namesOrUnknown(game.developers)}</dd>
-            </dl>
-            {user ? (
-              <BacklogAction
-                key={`${user.userId}:${game.id}`}
-                userId={user.userId}
-                game={game}
-              />
-            ) : (
-              <p>
-                <Link to="/login" state={{ from: location }}>
-                  Log in
-                </Link>{" "}
-                to add this game to your backlog.
+        <>
+          <article className="game-details">
+            <GameImage
+              className="game-details__image"
+              src={game.background_image}
+              title={game.name}
+            />
+            <div className="game-details__info">
+              <h1>{game.name}</h1>
+              <dl>
+                <dt>Released</dt>
+                <dd>{releaseDateText(game)}</dd>
+                <dt>Rating</dt>
+                <dd>
+                  {game.ratings_count > 0 && typeof game.rating === "number"
+                    ? `${game.rating} / 5`
+                    : "Not rated yet"}
+                </dd>
+                <dt>Genres</dt>
+                <dd>{namesOrUnknown(game.genres)}</dd>
+                <dt>Platforms</dt>
+                <dd>{namesOrUnknown(platforms)}</dd>
+                <dt>Developers</dt>
+                <dd>{namesOrUnknown(game.developers)}</dd>
+              </dl>
+              {user ? (
+                <BacklogAction
+                  key={`${user.userId}:${game.id}`}
+                  userId={user.userId}
+                  game={game}
+                />
+              ) : (
+                <p>
+                  <Link to="/login" state={{ from: location }}>
+                    Log in
+                  </Link>{" "}
+                  to add this game to your backlog.
+                </p>
+              )}
+              <h2>About</h2>
+              <p className="game-details__description">
+                {game.description_raw || "No description available."}
               </p>
-            )}
-            <h2>About</h2>
-            <p className="game-details__description">
-              {game.description_raw || "No description available."}
-            </p>
-          </div>
-        </article>
+            </div>
+          </article>
+          <GameSeries key={game.id} gameId={game.id} />
+        </>
       )}
     </>
   );

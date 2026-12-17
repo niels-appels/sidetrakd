@@ -34,3 +34,13 @@
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+
+.game-details__extra {
+  margin-top: var(--space-lg);
+}
+
+.game-details__series {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
