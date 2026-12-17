@@ -7,6 +7,7 @@ import BacklogAction from "../../components/BacklogAction/BacklogAction.jsx";
 import GameImage from "../../components/GameImage/GameImage.jsx";
 import StatusMessage from "../../components/StatusMessage/StatusMessage.jsx";
 import GameSeries from "../../components/GameSeries/GameSeries.jsx";
+import GameScreenshots from "../../components/GameScreenshots/GameScreenshots.jsx";
 import { SAMPLE_DATA_MESSAGE } from "../../constants/messages.js";
 import "./GameDetails.css";
 
@@ -128,6 +129,7 @@ function GameDetails() {
             </div>
           </article>
           <GameSeries key={game.id} gameId={game.id} />
+          <GameScreenshots key={game.id} gameId={game.id} title={game.name} />
         </>
       )}
     </>
