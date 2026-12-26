@@ -85,51 +85,62 @@ function GameDetails() {
       {game && (
         <>
           <article className="game-details">
-            <GameImage
-              className="game-details__image"
-              src={game.background_image}
-              title={game.name}
-            />
-            <div className="game-details__info">
-              <h1>{game.name}</h1>
-              <dl>
-                <dt>Released</dt>
-                <dd>{releaseDateText(game)}</dd>
-                <dt>Rating</dt>
-                <dd>
-                  {game.ratings_count > 0 && typeof game.rating === "number"
-                    ? `${game.rating} / 5`
-                    : "Not rated yet"}
-                </dd>
-                <dt>Genres</dt>
-                <dd>{namesOrUnknown(game.genres)}</dd>
-                <dt>Platforms</dt>
-                <dd>{namesOrUnknown(platforms)}</dd>
-                <dt>Developers</dt>
-                <dd>{namesOrUnknown(game.developers)}</dd>
-              </dl>
-              {user ? (
-                <BacklogAction
-                  key={`${user.userId}:${game.id}`}
-                  userId={user.userId}
-                  game={game}
-                />
-              ) : (
-                <p>
-                  <Link to="/login" state={{ from: location }}>
-                    Log in
-                  </Link>{" "}
-                  to add this game to your backlog.
-                </p>
-              )}
-              <h2>About</h2>
+            <div className="game-details__summary">
+              <GameImage
+                className="game-details__image"
+                src={game.background_image}
+                title={game.name}
+              />
+              <div className="game-details__info">
+                <h1>{game.name}</h1>
+                <dl>
+                  <dt>Released</dt>
+                  <dd>{releaseDateText(game)}</dd>
+                  <dt>Rating</dt>
+                  <dd>
+                    {game.ratings_count > 0 && typeof game.rating === "number"
+                      ? `${game.rating} / 5`
+                      : "Not rated yet"}
+                  </dd>
+                  <dt>Genres</dt>
+                  <dd>{namesOrUnknown(game.genres)}</dd>
+                  <dt>Platforms</dt>
+                  <dd>{namesOrUnknown(platforms)}</dd>
+                  <dt>Developers</dt>
+                  <dd>{namesOrUnknown(game.developers)}</dd>
+                </dl>
+                {user ? (
+                  <BacklogAction
+                    key={`${user.userId}:${game.id}`}
+                    userId={user.userId}
+                    game={game}
+                  />
+                ) : (
+                  <p>
+                    <Link to="/login" state={{ from: location }}>
+                      Log in
+                    </Link>{" "}
+                    to add this game to your backlog.
+                  </p>
+                )}
+              </div>
+            </div>
+            <section
+              className="game-details__about"
+              aria-labelledby="game-details-about"
+            >
+              <h2 id="game-details-about">About</h2>
               <p className="game-details__description">
                 {game.description_raw || "No description available."}
               </p>
-            </div>
+            </section>
           </article>
-          <GameSeries key={game.id} gameId={game.id} />
-          <GameScreenshots key={game.id} gameId={game.id} title={game.name} />
+          <GameSeries key={`series-${game.id}`} gameId={game.id} />
+          <GameScreenshots
+            key={`screenshots-${game.id}`}
+            gameId={game.id}
+            title={game.name}
+          />
         </>
       )}
     </>

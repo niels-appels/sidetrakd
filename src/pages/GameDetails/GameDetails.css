@@ -1,8 +1,11 @@
 .game-details {
+  margin-top: var(--space-md);
+}
+
+.game-details__summary {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-lg);
-  margin-top: var(--space-md);
 }
 
 .game-details__image {
@@ -30,7 +33,12 @@
   margin-top: 0;
 }
 
+.game-details__about {
+  margin-top: var(--space-lg);
+}
+
 .game-details__description {
+  max-width: 70ch;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
