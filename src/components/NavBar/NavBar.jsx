@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 import Button from "../Button/Button.jsx";
+import ThemeToggle from "../ThemeToggle/ThemeToggle.jsx";
 import "./NavBar.css";
 
 function NavBar() {
@@ -42,6 +43,9 @@ function NavBar() {
             </li>
           </>
         )}
+        <li className="nav-bar__theme">
+          <ThemeToggle />
+        </li>
       </ul>
     </nav>
   );
